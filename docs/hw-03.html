@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ДЗ 3 — Арифметика, условия и типы данных — Код и пазл</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1E7EE8; --blue-700:#1168CC; --blue-900:#0B3E7A; --night:#082A52;
+    --tint:#E9F4FF; --ink:#101A26; --ink2:#38475A; --line:#E3EDF8;
+    --mono:'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace;
+  }
+  *{box-sizing:border-box}
+  html{min-height:100%; background:radial-gradient(1300px 760px at 12% -12%,#12508F 0%,#0A3160 38%,var(--night) 62%,#061D38 100%) #061D38}
+  body{margin:0; font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; color:var(--ink); -webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px; margin:0 auto; padding:40px 20px 72px}
+  .back{display:inline-flex; align-items:center; gap:8px; margin-bottom:20px; color:#BFE1FF; text-decoration:none; font-size:14px; font-weight:600}
+  .back:hover{color:#fff}
+  article{background:#fff; border-radius:22px; padding:clamp(24px,4vw,52px); box-shadow:0 18px 44px rgba(3,17,34,.34)}
+  article h1{font-size:clamp(26px,3.2vw,38px); line-height:1.15; letter-spacing:-.02em; margin:0 0 .6em}
+  article h2{font-size:clamp(20px,2.4vw,26px); margin:1.7em 0 .5em; letter-spacing:-.01em; padding-top:.2em; border-top:1px solid var(--line)}
+  article h2:first-of-type{border-top:0; padding-top:0}
+  article h3{font-size:18px; margin:1.5em 0 .4em; color:var(--blue-900)}
+  article p, article li{font-size:16px; line-height:1.72; color:var(--ink2)}
+  article a{color:var(--blue-700)}
+  article strong{color:var(--ink)}
+  article code{font-family:var(--mono); font-size:.92em; background:var(--tint); color:var(--blue-900); padding:.15em .45em; border-radius:6px}
+  article pre{background:#0B1E33; color:#DCEBFF; padding:16px 18px; border-radius:14px; overflow:auto}
+  article pre code{background:none; color:inherit; padding:0}
+  article ul, article ol{padding-left:1.3em; margin:.5em 0 1em}
+  article li{margin:.28em 0}
+  article blockquote{margin:1em 0; padding:.4em 1.1em; border-left:4px solid var(--blue); background:var(--tint); border-radius:0 12px 12px 0}
+  article blockquote p{margin:.4em 0}
+  article table{width:100%; border-collapse:collapse; margin:1em 0 1.4em; font-size:15px}
+  article th, article td{border:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top}
+  article th{background:var(--tint); color:var(--blue-900); font-weight:700}
+  article tr:nth-child(even) td{background:#F7FBFF}
+  article img{max-width:100%; border-radius:12px}
+  article hr{border:0; border-top:1px solid var(--line); margin:2em 0}
+  /* страницы домашек: подзаголовок, плашка «как сдавать», список ДЗ */
+  article .hw-sub{margin:-.3em 0 .2em; font-size:17px; font-weight:600; color:var(--blue-900)}
+  article .hw-meta{margin:.2em 0 0; font-size:14px; color:#6B7C90}
+  article .hw-note{margin:1.2em 0 1.6em; padding:16px 18px; border-radius:14px; background:var(--tint); border:1px solid #D5E9FF}
+  article .hw-note p{margin:.4em 0; font-size:15px; line-height:1.6}
+  article .hw-note p:first-child{margin-top:0}
+  article .hw-note p:last-child{margin-bottom:0}
+  article .hw-list{list-style:none; padding:0; margin:1.2em 0}
+  article .hw-list li{margin:0 0 12px; padding:14px 16px; border:1px solid var(--line); border-radius:14px; background:#F7FBFF}
+  article .hw-list a{display:block; font-size:16px; font-weight:600; text-decoration:none}
+  article .hw-list a:hover{text-decoration:underline}
+  article .hw-list .hw-meta{display:block; margin-top:4px; font-size:14px; color:#6B7C90}
+
+  @media (max-width:640px){ .wrap{padding:24px 14px 56px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">&larr; Все занятия</a>
+  <article>
+<h1>Домашнее задание 3</h1><p class="hw-sub">Арифметика, условия и типы данных</p><p class="hw-meta">К занятиям 6–8</p>
+    <div class="hw-note">
+      <p><strong>Сроков нет.</strong> Делай в своём темпе и присылай, когда закончишь.</p>
+      <p><strong>Куда сдавать.</strong> Решения отправляй преподавателю — в чат занятия или на почту. На сайте они не сохраняются.</p>
+      <p>Ответов и разборов здесь нет: проверяет преподаватель.</p>
+    </div>
+<p><strong>Занятия 6–8.</strong> Целочисленная арифметика, условный оператор, простые типы данных.</p>
+<h2>1. Заполни пропуски</h2>
+<p>Впиши вместо <code>___</code> нужный оператор или функцию.</p>
+<pre><code class="language-python"># а) Последняя цифра числа n
+last = n ___ 10
+
+# б) Число n без последней цифры
+rest = n ___ 10
+
+# в) Проверка, что число n чётное
+if n ___ 2 == 0:
+    print('Чётное')
+
+# г) Проверка, что возраст от 14 до 16 лет включительно
+if age &gt;= 14 ___ age &lt;= 16:
+    print('Подходит')
+
+# д) Цена вводится как вещественное число
+price = ___(input('Цена: '))
+</code></pre>
+<h2>2. Исправь ошибки</h2>
+<p>В программе несколько ошибок. Она должна считать стоимость покупки (цена × количество), выводить «Круглая сумма!», если стоимость делится на 100 без остатка, и в конце выводить «Итого:» и стоимость. Найди и исправь ошибки.</p>
+<pre><code class="language-python">price = input('Цена: ')
+count = input('Количество: ')
+total = price * count
+if total = 1000:
+print('Круглая сумма!')
+print('Итого: ' + total)
+</code></pre>
+<h2>3. Программа «Экранное время»</h2>
+<p>Иногда людям хочется узнать, сколько времени они проводят в телефоне. Для этого есть экранное время: в настройках можно посмотреть, сколько минут за неделю человек просидел в приложениях. Мы напишем программу, которая обрабатывает такие данные.</p>
+<p>Программа просит ввести, сколько минут всего прошло за неделю, и выводит:</p>
+<ul>
+<li>это же время в часах и минутах, например: «Всего: 16 ч 40 мин»;</li>
+<li>среднее время за один день (в неделе 7 дней) в минутах с одним знаком после запятой, например: «В среднем в день: 142.9 мин».</li>
+</ul>
+<p>Пример работы, если ввести <code>1000</code>:</p>
+<pre><code>Экранное время: 16 ч 40 мин
+В среднем в день: 142.9 мин
+</code></pre>
+<p><strong>Дополнительное задание:</strong> если среднее время в день больше 180 минут, выведи ещё строку «Пора отдохнуть от экрана!».</p>
+<h2>4. Программа «Билет в кино»</h2>
+<p>Напиши программу, которая считает цену билета в кино.</p>
+<ul>
+<li>Спроси возраст и номер дня недели (от 1 до 7).</li>
+<li>Цена зависит от возраста: младше 12 лет – 250 руб., от 12 до 17 лет – 350 руб., от 18 лет – 450 руб.</li>
+<li>По вторникам (день 2) действует скидка 20% на любой билет. Скидку считай в целых рублях: <code>цена - цена * 20 // 100</code>.</li>
+<li>Выведи итоговую цену.</li>
+</ul>
+<p>Пример работы, если ввести <code>15</code> и <code>2</code>:</p>
+<pre><code>Цена билета: 280 руб.
+</code></pre>
+  </article>
+</div>
+</body>
+</html>

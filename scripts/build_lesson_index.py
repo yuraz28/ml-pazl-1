@@ -242,7 +242,7 @@ DOC_PAGE = """<!doctype html>
   article th{background:var(--tint); color:var(--blue-900); font-weight:700}
   article tr:nth-child(even) td{background:#F7FBFF}
   article img{max-width:100%; border-radius:12px}
-  article hr{border:0; border-top:1px solid var(--line); margin:2em 0}
+  article hr{border:0; border-top:1px solid var(--line); margin:2em 0}__EXTRA_CSS__
   @media (max-width:640px){ .wrap{padding:24px 14px 56px} }
 </style>
 </head>
@@ -280,11 +280,127 @@ def write_doc(src_rel: str, entry: dict) -> str | None:
     DOCS.mkdir(parents=True, exist_ok=True)
     out = DOCS / f"lesson-{entry['n']:02d}.html"
     page = (DOC_PAGE
+            .replace("__EXTRA_CSS__", "")
             .replace("__TITLE__", html.escape(title))
             .replace("__BACK__", "../index.html")
             .replace("__BODY__", body))
     out.write_text(page, encoding="utf-8")
     return f"docs/{out.name}"
+
+
+def lessons_label(nums: list[int]) -> str:
+    """[1, 2, 3] → «1–3», [11, 12] → «11–12», иначе перечисление через запятую."""
+    s = sorted(set(nums))
+    if len(s) >= 2 and s == list(range(s[0], s[-1] + 1)):
+        return f"{s[0]}–{s[-1]}"
+    return ", ".join(str(x) for x in s)
+
+
+# Плашка «как сдавать» — одинаковая на всех страницах домашек. Дедлайнов нет,
+# сбора и хранения ответов на сайте нет: ученик отправляет решение преподавателю.
+HW_NOTE = """
+    <div class="hw-note">
+      <p><strong>Сроков нет.</strong> Делай в своём темпе и присылай, когда закончишь.</p>
+      <p><strong>Куда сдавать.</strong> Решения отправляй преподавателю — в чат занятия или на почту. На сайте они не сохраняются.</p>
+      <p>Ответов и разборов здесь нет: проверяет преподаватель.</p>
+    </div>"""
+
+# Стили только для страниц домашек. Подставляются в DOC_PAGE вместо __EXTRA_CSS__,
+# поэтому страницы описаний занятий от этого не меняются.
+HW_CSS = """
+  /* страницы домашек: подзаголовок, плашка «как сдавать», список ДЗ */
+  article .hw-sub{margin:-.3em 0 .2em; font-size:17px; font-weight:600; color:var(--blue-900)}
+  article .hw-meta{margin:.2em 0 0; font-size:14px; color:#6B7C90}
+  article .hw-note{margin:1.2em 0 1.6em; padding:16px 18px; border-radius:14px; background:var(--tint); border:1px solid #D5E9FF}
+  article .hw-note p{margin:.4em 0; font-size:15px; line-height:1.6}
+  article .hw-note p:first-child{margin-top:0}
+  article .hw-note p:last-child{margin-bottom:0}
+  article .hw-list{list-style:none; padding:0; margin:1.2em 0}
+  article .hw-list li{margin:0 0 12px; padding:14px 16px; border:1px solid var(--line); border-radius:14px; background:#F7FBFF}
+  article .hw-list a{display:block; font-size:16px; font-weight:600; text-decoration:none}
+  article .hw-list a:hover{text-decoration:underline}
+  article .hw-list .hw-meta{display:block; margin-top:4px; font-size:14px; color:#6B7C90}
+"""
+
+
+def write_hw(src_rel: str, hw: dict) -> str | None:
+    """Собирает страницу домашки из markdown-файла в docs/hw-NN.html.
+
+    Возвращает относительный путь к собранной странице или None, если файла нет.
+    Заголовок и номер берутся из config.yaml, под ним — к каким занятиям ДЗ
+    относится и плашка «сроков нет / куда сдавать».
+    """
+    src = REPO_ROOT / src_rel
+    if not src.is_file():
+        print(f"  ! домашка {hw['n']}: файл не найден: {src_rel}", file=sys.stderr)
+        return None
+    text = src.read_text(encoding="utf-8", errors="replace")
+    if _markdown is not None:
+        body = _markdown.markdown(inline_fences(text), extensions=["extra", "sane_lists"])
+        body = re.sub(r"<p>\s*(<pre>.*?</pre>)\s*</p>", r"\1", body, flags=re.S)
+    else:
+        print(f"  ! markdown не установлен — домашка {src_rel} собрана как текст "
+              f"(pip install markdown)", file=sys.stderr)
+        body = "<pre>" + html.escape(text) + "</pre>"
+
+    label = lessons_label(hw["lessons"])
+    if len(hw["lessons"]) == 1:
+        meta = f'<p class="hw-meta">К занятию {label}</p>'
+    else:
+        meta = f'<p class="hw-meta">К занятиям {label}</p>'
+    sub = f'<p class="hw-sub">{html.escape(hw["title"])}</p>' if hw["title"] else ""
+    block = sub + meta + HW_NOTE
+    if "</h1>" in body:
+        body = body.replace("</h1>", "</h1>" + block, 1)
+    else:
+        body = block + body
+
+    DOCS.mkdir(parents=True, exist_ok=True)
+    out = DOCS / f"hw-{hw['n']:02d}.html"
+    page_title = f"ДЗ {hw['n']}" + (f' — {hw["title"]}' if hw["title"] else "")
+    page = (DOC_PAGE
+            .replace("__EXTRA_CSS__", HW_CSS)
+            .replace("__TITLE__", html.escape(page_title))
+            .replace("__BACK__", "../index.html")
+            .replace("__BODY__", body))
+    out.write_text(page, encoding="utf-8")
+    return f"docs/{out.name}"
+
+
+def write_hw_list(hws: list[dict]) -> str | None:
+    """Страница docs/homeworks.html — список всех домашек курса."""
+    items = [h for h in hws if h.get("url")]
+    if not items:
+        return None
+    rows = []
+    for h in items:
+        label = lessons_label(h["lessons"])
+        to_lessons = "к занятию" if len(h["lessons"]) == 1 else "к занятиям"
+        title = html.escape(h["title"] or f"Домашнее задание {h['n']}")
+        rows.append(
+            f'      <li><a href="{html.escape(Path(h["url"]).name)}">'
+            f'Домашнее задание {h["n"]} · {title}</a>'
+            f'<span class="hw-meta">{to_lessons} {label}</span></li>'
+        )
+    n = len(items)
+    word = "домашка" if n % 10 == 1 and n % 100 != 11 else "домашки" if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else "домашек"
+    body = (
+        "<h1>Домашние задания</h1>\n"
+        f'    <p class="hw-sub">Всего {n} {word} — по всему пройденному Python</p>'
+        + HW_NOTE
+        + '\n    <ul class="hw-list">\n' + "\n".join(rows) + "\n    </ul>\n"
+        '    <p>Одно задание обычно покрывает два-три занятия: можно возвращаться '
+        'к нему, пока не разберёшься со всеми пунктами.</p>'
+    )
+    DOCS.mkdir(parents=True, exist_ok=True)
+    out = DOCS / "homeworks.html"
+    page = (DOC_PAGE
+            .replace("__EXTRA_CSS__", HW_CSS)
+            .replace("__TITLE__", "Домашние задания")
+            .replace("__BACK__", "../index.html")
+            .replace("__BODY__", body))
+    out.write_text(page, encoding="utf-8")
+    return "docs/homeworks.html"
 
 
 def collect() -> dict:
@@ -318,14 +434,96 @@ def collect() -> dict:
             lessons.append(lesson_entry(item))
 
     lessons.sort(key=lambda e: e["n"])
+    by_n = {e["n"]: e for e in lessons}
+    hws = collect_homeworks(cfg.get("homeworks"), by_n)
+    if hws:
+        write_hw_list(hws)
+
     course = cfg.get("course")
     if not isinstance(course, dict):
         course = {}
-    return {
-        "schema": 1,
+    data = {
+        "schema": 2,
         "title": str(course.get("title") or "Все занятия курса"),
         "lessons": lessons,
     }
+    published = [{k: h[k] for k in ("n", "title", "url", "lessons", "opens")} for h in hws if h.get("url")]
+    if published:
+        data["homeworks"] = published
+        data["homeworks_page"] = "docs/homeworks.html"
+    return data
+
+
+def collect_homeworks(items, by_n: dict[int, dict]) -> list[dict]:
+    """Домашки из config.yaml: привязка к занятиям и рендер страницы каждого ДЗ.
+
+    Домашка — отдельная сущность: одно ДЗ покрывает несколько занятий, кнопка
+    появляется на карточке каждого из них. Дедлайна у ДЗ нет; дата открытия не
+    задаётся руками, а берётся как самая поздняя opens среди занятий — так
+    задачи не могут появиться раньше темы.
+    """
+    if not isinstance(items, list):
+        return []
+    out: list[dict] = []
+    used: dict[int, int] = {}
+    for item in items:
+        if not isinstance(item, dict) or item.get("n") is None:
+            print(f"  ! в config.yaml домашка без номера — пропускаю: {item!r}", file=sys.stderr)
+            continue
+        try:
+            n = int(item["n"])
+        except (TypeError, ValueError):
+            print(f"  ! домашка с некорректным n — пропускаю: {item.get('n')!r}", file=sys.stderr)
+            continue
+
+        raw = item.get("lessons")
+        if isinstance(raw, (int, str)):
+            raw = [raw]
+        if not isinstance(raw, list) or not raw:
+            print(f"  ! домашка {n}: не указано, к каким занятиям относится (lessons) — "
+                  f"пропускаю", file=sys.stderr)
+            continue
+        lessons: list[int] = []
+        for value in raw:
+            try:
+                ln = int(value)
+            except (TypeError, ValueError):
+                print(f"  ! домашка {n}: номер занятия {value!r} не число — пропускаю его",
+                      file=sys.stderr)
+                continue
+            if ln not in by_n:
+                print(f"  ! домашка {n}: занятия {ln} нет в lessons — привязку пропускаю",
+                      file=sys.stderr)
+                continue
+            if ln in used:
+                print(f"  ! занятие {ln}: уже привязано к домашке {used[ln]} — "
+                      f"на карточке будет только она", file=sys.stderr)
+            lessons.append(ln)
+        if not lessons:
+            continue
+
+        hw = {
+            "n": n,
+            "title": str(item.get("title") or "").strip(),
+            "lessons": sorted(lessons),
+            "url": None,
+            "opens": "soon",
+        }
+        dates = [str(by_n[ln].get("opens") or "").strip() for ln in lessons]
+        if dates and all(OPEN_RE.match(d) for d in dates):
+            hw["opens"] = max(dates)          # откроется вместе с последним занятием
+        doc = str(item.get("doc") or "").strip()
+        if doc:
+            url = write_hw(doc, hw)
+            if url:
+                hw["url"] = url
+        for ln in hw["lessons"]:
+            if ln not in used:
+                by_n[ln]["hw"] = {k: hw[k] for k in ("n", "title", "url", "lessons", "opens")}
+                used[ln] = n
+        out.append(hw)
+    out.sort(key=lambda h: h["n"])
+    return out
 
 
 def render_json_block(data: dict) -> str:
@@ -367,7 +565,8 @@ def build_metod(index_text: str) -> str:
 def patch_index(data: dict, check_only: bool) -> int:
     stats = (f"{len(data['lessons'])} занятий, "
              f"{sum(1 for e in data['lessons'] if e.get('path'))} с презентациями, "
-             f"{sum(1 for e in data['lessons'] if e.get('doc'))} с описанием")
+             f"{sum(1 for e in data['lessons'] if e.get('doc'))} с описанием, "
+             f"{len(data.get('homeworks') or [])} домашек")
     text = INDEX.read_text(encoding="utf-8")
     i, j = text.find(OPEN_MARK), text.find(CLOSE_MARK)
     if i == -1 or j == -1 or j < i:
