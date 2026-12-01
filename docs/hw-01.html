@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ДЗ 1 — Профессии в IT и установка инструментов — Код и пазл</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1E7EE8; --blue-700:#1168CC; --blue-900:#0B3E7A; --night:#082A52;
+    --tint:#E9F4FF; --ink:#101A26; --ink2:#38475A; --line:#E3EDF8;
+    --mono:'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace;
+  }
+  *{box-sizing:border-box}
+  html{min-height:100%; background:radial-gradient(1300px 760px at 12% -12%,#12508F 0%,#0A3160 38%,var(--night) 62%,#061D38 100%) #061D38}
+  body{margin:0; font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; color:var(--ink); -webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px; margin:0 auto; padding:40px 20px 72px}
+  .back{display:inline-flex; align-items:center; gap:8px; margin-bottom:20px; color:#BFE1FF; text-decoration:none; font-size:14px; font-weight:600}
+  .back:hover{color:#fff}
+  article{background:#fff; border-radius:22px; padding:clamp(24px,4vw,52px); box-shadow:0 18px 44px rgba(3,17,34,.34)}
+  article h1{font-size:clamp(26px,3.2vw,38px); line-height:1.15; letter-spacing:-.02em; margin:0 0 .6em}
+  article h2{font-size:clamp(20px,2.4vw,26px); margin:1.7em 0 .5em; letter-spacing:-.01em; padding-top:.2em; border-top:1px solid var(--line)}
+  article h2:first-of-type{border-top:0; padding-top:0}
+  article h3{font-size:18px; margin:1.5em 0 .4em; color:var(--blue-900)}
+  article p, article li{font-size:16px; line-height:1.72; color:var(--ink2)}
+  article a{color:var(--blue-700)}
+  article strong{color:var(--ink)}
+  article code{font-family:var(--mono); font-size:.92em; background:var(--tint); color:var(--blue-900); padding:.15em .45em; border-radius:6px}
+  article pre{background:#0B1E33; color:#DCEBFF; padding:16px 18px; border-radius:14px; overflow:auto}
+  article pre code{background:none; color:inherit; padding:0}
+  article ul, article ol{padding-left:1.3em; margin:.5em 0 1em}
+  article li{margin:.28em 0}
+  article blockquote{margin:1em 0; padding:.4em 1.1em; border-left:4px solid var(--blue); background:var(--tint); border-radius:0 12px 12px 0}
+  article blockquote p{margin:.4em 0}
+  article table{width:100%; border-collapse:collapse; margin:1em 0 1.4em; font-size:15px}
+  article th, article td{border:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top}
+  article th{background:var(--tint); color:var(--blue-900); font-weight:700}
+  article tr:nth-child(even) td{background:#F7FBFF}
+  article img{max-width:100%; border-radius:12px}
+  article hr{border:0; border-top:1px solid var(--line); margin:2em 0}
+  /* страницы домашек: подзаголовок, плашка «как сдавать», список ДЗ */
+  article .hw-sub{margin:-.3em 0 .2em; font-size:17px; font-weight:600; color:var(--blue-900)}
+  article .hw-meta{margin:.2em 0 0; font-size:14px; color:#6B7C90}
+  article .hw-note{margin:1.2em 0 1.6em; padding:16px 18px; border-radius:14px; background:var(--tint); border:1px solid #D5E9FF}
+  article .hw-note p{margin:.4em 0; font-size:15px; line-height:1.6}
+  article .hw-note p:first-child{margin-top:0}
+  article .hw-note p:last-child{margin-bottom:0}
+  article .hw-list{list-style:none; padding:0; margin:1.2em 0}
+  article .hw-list li{margin:0 0 12px; padding:14px 16px; border:1px solid var(--line); border-radius:14px; background:#F7FBFF}
+  article .hw-list a{display:block; font-size:16px; font-weight:600; text-decoration:none}
+  article .hw-list a:hover{text-decoration:underline}
+  article .hw-list .hw-meta{display:block; margin-top:4px; font-size:14px; color:#6B7C90}
+
+  @media (max-width:640px){ .wrap{padding:24px 14px 56px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">&larr; Все занятия</a>
+  <article>
+<h1>Домашнее задание 1</h1><p class="hw-sub">Профессии в IT и установка инструментов</p><p class="hw-meta">К занятиям 1–3</p>
+    <div class="hw-note">
+      <p><strong>Сроков нет.</strong> Делай в своём темпе и присылай, когда закончишь.</p>
+      <p><strong>Куда сдавать.</strong> Решения отправляй преподавателю — в чат занятия или на почту. На сайте они не сохраняются.</p>
+      <p>Ответов и разборов здесь нет: проверяет преподаватель.</p>
+    </div>
+<p><strong>Занятия 1–3.</strong> Знакомство с курсом, установка VS Code и Python, профессии в IT: AI, фронтенд и бэкенд.</p>
+<h2>1. Соотнеси профессию и задачу</h2>
+<p>Для каждой профессии выбери задачу, которую она решает. Запиши ответ в виде пар, например: <code>1 – А</code>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Профессия</th>
+<th></th>
+<th>Задача</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Разработчик</td>
+<td>А</td>
+<td>Проектирует, как будет выглядеть интерфейс</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Тестировщик</td>
+<td>Б</td>
+<td>Проверяет продукт и ищет ошибки</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Дизайнер</td>
+<td>В</td>
+<td>Собирает и описывает требования к продукту</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Аналитик</td>
+<td>Г</td>
+<td>Пишет код продукта</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Менеджер проекта</td>
+<td>Д</td>
+<td>Планирует сроки и координирует команду</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Расставь этапы в правильном порядке</h2>
+<p>Путь задачи от идеи до выпуска продукта перепутан. Запиши этапы так, как они идут в жизни:</p>
+<p>Тестирование, Идея и цель, Выпуск, Дизайн, Поддержка, Требования, Разработка.</p>
+<h2>3. Тест</h2>
+<p>Выбери один правильный ответ в каждом вопросе.</p>
+<p><strong>Вопрос 1.</strong> Кто отвечает за то, что пользователь видит на экране?</p>
+<ul>
+<li>а) фронтенд</li>
+<li>б) бэкенд</li>
+<li>в) DevOps</li>
+</ul>
+<p><strong>Вопрос 2.</strong> Что нужно отметить при установке Python на Windows?</p>
+<ul>
+<li>а) Add python.exe to PATH</li>
+<li>б) Запускать Python при включении компьютера</li>
+<li>в) Сделать Python браузером по умолчанию</li>
+</ul>
+<p><strong>Вопрос 3.</strong> Что делает MLOps-инженер?</p>
+<ul>
+<li>а) Рисует интерфейс приложения</li>
+<li>б) Запускает модели в работу и следит, чтобы они работали стабильно</li>
+<li>в) Пишет требования к продукту</li>
+</ul>
+<p><strong>Вопрос 4.</strong> Где обычно работают модели AI в сервисе?</p>
+<ul>
+<li>а) На фронтенде</li>
+<li>б) На бэкенде</li>
+<li>в) В редакторе кода</li>
+</ul>
+<h2>4. Верно или неверно</h2>
+<p>Напиши «верно» или «неверно» для каждого утверждения.</p>
+<ol>
+<li>Python – это язык программирования, на котором мы пишем код в курсе.</li>
+<li>Бэкенд работает в браузере пользователя.</li>
+<li>LLM – это модель для работы с текстом.</li>
+<li>Тестировщик пишет требования к продукту.</li>
+<li>AI – это часть ML.</li>
+</ol>
+<h2>5. Придумай своё приложение</h2>
+<p>Придумай любое приложение, например для заказа книг или для изучения языков. Назови три роли, которые нужны в команде для его создания, и напиши, что делает каждая из них.</p>
+  </article>
+</div>
+</body>
+</html>

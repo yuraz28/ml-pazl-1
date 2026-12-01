@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ДЗ 6 — Функции и список задач — Код и пазл</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1E7EE8; --blue-700:#1168CC; --blue-900:#0B3E7A; --night:#082A52;
+    --tint:#E9F4FF; --ink:#101A26; --ink2:#38475A; --line:#E3EDF8;
+    --mono:'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace;
+  }
+  *{box-sizing:border-box}
+  html{min-height:100%; background:radial-gradient(1300px 760px at 12% -12%,#12508F 0%,#0A3160 38%,var(--night) 62%,#061D38 100%) #061D38}
+  body{margin:0; font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; color:var(--ink); -webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px; margin:0 auto; padding:40px 20px 72px}
+  .back{display:inline-flex; align-items:center; gap:8px; margin-bottom:20px; color:#BFE1FF; text-decoration:none; font-size:14px; font-weight:600}
+  .back:hover{color:#fff}
+  article{background:#fff; border-radius:22px; padding:clamp(24px,4vw,52px); box-shadow:0 18px 44px rgba(3,17,34,.34)}
+  article h1{font-size:clamp(26px,3.2vw,38px); line-height:1.15; letter-spacing:-.02em; margin:0 0 .6em}
+  article h2{font-size:clamp(20px,2.4vw,26px); margin:1.7em 0 .5em; letter-spacing:-.01em; padding-top:.2em; border-top:1px solid var(--line)}
+  article h2:first-of-type{border-top:0; padding-top:0}
+  article h3{font-size:18px; margin:1.5em 0 .4em; color:var(--blue-900)}
+  article p, article li{font-size:16px; line-height:1.72; color:var(--ink2)}
+  article a{color:var(--blue-700)}
+  article strong{color:var(--ink)}
+  article code{font-family:var(--mono); font-size:.92em; background:var(--tint); color:var(--blue-900); padding:.15em .45em; border-radius:6px}
+  article pre{background:#0B1E33; color:#DCEBFF; padding:16px 18px; border-radius:14px; overflow:auto}
+  article pre code{background:none; color:inherit; padding:0}
+  article ul, article ol{padding-left:1.3em; margin:.5em 0 1em}
+  article li{margin:.28em 0}
+  article blockquote{margin:1em 0; padding:.4em 1.1em; border-left:4px solid var(--blue); background:var(--tint); border-radius:0 12px 12px 0}
+  article blockquote p{margin:.4em 0}
+  article table{width:100%; border-collapse:collapse; margin:1em 0 1.4em; font-size:15px}
+  article th, article td{border:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top}
+  article th{background:var(--tint); color:var(--blue-900); font-weight:700}
+  article tr:nth-child(even) td{background:#F7FBFF}
+  article img{max-width:100%; border-radius:12px}
+  article hr{border:0; border-top:1px solid var(--line); margin:2em 0}
+  /* страницы домашек: подзаголовок, плашка «как сдавать», список ДЗ */
+  article .hw-sub{margin:-.3em 0 .2em; font-size:17px; font-weight:600; color:var(--blue-900)}
+  article .hw-meta{margin:.2em 0 0; font-size:14px; color:#6B7C90}
+  article .hw-note{margin:1.2em 0 1.6em; padding:16px 18px; border-radius:14px; background:var(--tint); border:1px solid #D5E9FF}
+  article .hw-note p{margin:.4em 0; font-size:15px; line-height:1.6}
+  article .hw-note p:first-child{margin-top:0}
+  article .hw-note p:last-child{margin-bottom:0}
+  article .hw-list{list-style:none; padding:0; margin:1.2em 0}
+  article .hw-list li{margin:0 0 12px; padding:14px 16px; border:1px solid var(--line); border-radius:14px; background:#F7FBFF}
+  article .hw-list a{display:block; font-size:16px; font-weight:600; text-decoration:none}
+  article .hw-list a:hover{text-decoration:underline}
+  article .hw-list .hw-meta{display:block; margin-top:4px; font-size:14px; color:#6B7C90}
+
+  @media (max-width:640px){ .wrap{padding:24px 14px 56px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">&larr; Все занятия</a>
+  <article>
+<h1>Домашнее задание 6</h1><p class="hw-sub">Функции и список задач</p><p class="hw-meta">К занятию 13</p>
+    <div class="hw-note">
+      <p><strong>Сроков нет.</strong> Делай в своём темпе и присылай, когда закончишь.</p>
+      <p><strong>Куда сдавать.</strong> Решения отправляй преподавателю — в чат занятия или на почту. На сайте они не сохраняются.</p>
+      <p>Ответов и разборов здесь нет: проверяет преподаватель.</p>
+    </div>
+<p><strong>Занятие 13.</strong> Функции: <code>def</code>, параметры и аргументы, <code>return</code>, локальные переменные.</p>
+<h2>1. Что выведет программа</h2>
+<p>Сначала запиши, что появится на экране, а потом запусти код и проверь. Объясни, почему так вышло.</p>
+<pre><code class="language-python">def double(x):
+    print(x * 2)
+
+result = double(5)
+print(result)
+</code></pre>
+<pre><code class="language-python">def greet(name):
+    return 'Привет, ' + name
+
+print(greet('Мир'))
+print(greet)
+</code></pre>
+<h2>2. Исправь функции</h2>
+<p>Функции ниже работают не так, как задумано. Найди причину и исправь.</p>
+<pre><code class="language-python"># Должна возвращать площадь прямоугольника
+def area(a, b):
+    print(a * b)
+
+s = area(3, 4) + 1
+print(s)
+</code></pre>
+<pre><code class="language-python"># Должна возвращать сумму чисел от 1 до n
+def sum_to(n):
+    total = 0
+    for i in range(1, n + 1):
+        total += i
+
+print(sum_to(5))
+</code></pre>
+<pre><code class="language-python"># Должна приветствовать по имени, но имя не передали
+def hello(name):
+    print(f'Привет, {name}!')
+
+hello()
+</code></pre>
+<h2>3. Три маленькие функции</h2>
+<p>Напиши три отдельные функции и проверь каждую вызовом:</p>
+<ol>
+<li><code>is_even(n)</code> – возвращает <code>True</code>, если число чётное, и <code>False</code>, если нет.</li>
+<li><code>max_of_three(a, b, c)</code> – возвращает наибольшее из трёх чисел.</li>
+<li><code>make_card(name, city, age)</code> – возвращает строку-визитку вида <code>Маша, Казань, 13 лет</code> (не печатает её, а именно возвращает).</li>
+</ol>
+<p>В основной части программы вызови каждую функцию и выведи результат через <code>print()</code>.</p>
+<h2>4. Программа «Список задач»</h2>
+<p>Собери программу со списком дел. Меню показывается в цикле <code>while True</code>, пока пользователь не выберет выход.</p>
+<p>Что должна уметь программа:</p>
+<ul>
+<li><code>1</code> – показать все задачи с их номерами;</li>
+<li><code>2</code> – добавить задачу в конец списка;</li>
+<li><code>3</code> – удалить задачу по номеру;</li>
+<li><code>4</code> – показать, сколько задач осталось;</li>
+<li><code>0</code> – выйти.</li>
+</ul>
+<p>Требования к коду:</p>
+<ul>
+<li>каждая операция – отдельная функция (<code>show_tasks</code>, <code>add_task</code>, <code>remove_task</code>, <code>count_tasks</code>);</li>
+<li>список задач хранится в переменной в основной части программы и передаётся в функции аргументом;</li>
+<li>если пользователь вводит номер задачи, которой нет, программа не падает, а пишет «Такой задачи нет»;</li>
+<li>помни, что номер задачи в меню начинается с 1, а индекс в списке – с 0.</li>
+</ul>
+<p><strong>Дополнительное задание:</strong> сделай функцию <code>find_task(tasks, word)</code>, которая возвращает список задач, содержащих это слово. Добавь её в меню пятым пунктом.</p>
+  </article>
+</div>
+</body>
+</html>
