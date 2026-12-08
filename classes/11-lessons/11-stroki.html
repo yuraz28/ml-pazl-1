@@ -927,7 +927,7 @@ svg text{font-family:'Inter',Arial,sans-serif}
         <div class="io-row r" style="--d:130"><div class="k">Что на выход</div><p>Те же слова, но в обратном порядке — одной строкой.</p></div>
         <div class="tlist r" style="--d:190">
           <span class="lbl">Тесты</span>
-          <div class="trow"><span class="in">Текст: Мама мыла раму</span><span class="ar">&#8594;</span><span class="out">раму мыла Мама</span></div>
+          <div class="trow"><span class="in">Текст: Ветер гонит листья</span><span class="ar">&#8594;</span><span class="out">листья гонит Ветер</span></div>
           <div class="trow"><span class="in">Текст: кот сидел на окне</span><span class="ar">&#8594;</span><span class="out">окне на сидел кот</span></div>
           <div class="trow"><span class="in">Текст: привет</span><span class="ar">&#8594;</span><span class="out">привет</span></div>
         </div>
@@ -936,31 +936,31 @@ svg text{font-family:'Inter',Arial,sans-serif}
         <svg class="ill r" style="--d:250" viewBox="0 0 700 520" role="img" aria-label="Схема решения: разбить текст на слова, развернуть список срезом и собрать строку через join">
       <rect x="20" y="16" width="660" height="488" rx="26" fill="#F8FCFF" stroke="#DEEAF7" stroke-width="2"/>
       <text x="52" y="66" font-size="28" font-weight="700" fill="#0B3E7A">Слова в обратном порядке</text>
-      <text x="648" y="66" text-anchor="end" font-size="22" fill="#6E7E92">Мама мыла раму</text>
+      <text x="648" y="66" text-anchor="end" font-size="22" fill="#6E7E92">Ветер гонит листья</text>
       <line x1="52" y1="88" x2="648" y2="88" stroke="#DEEAF7" stroke-width="2"/>
       <rect x="52" y="100" width="596" height="54" rx="16" fill="#F1F7FF" stroke="#DEEAF7" stroke-width="2"/>
-      <text x="76" y="135" font-size="22" fill="#38475A">1. текст:  Мама мыла раму</text>
+      <text x="76" y="135" font-size="22" fill="#38475A">1. текст:  Ветер гонит листья</text>
       <rect x="52" y="166" width="596" height="54" rx="16" fill="#FFFFFF" stroke="#DEEAF7" stroke-width="2"/>
       <text x="76" y="201" font-size="22" fill="#38475A">2. text.split():</text>
       <rect x="300" y="172" width="100" height="42" rx="12" fill="#E9F4FF"/>
-      <text x="350" y="201" text-anchor="middle" font-size="20" font-weight="700" fill="#0B3E7A">Мама</text>
+      <text x="350" y="201" text-anchor="middle" font-size="20" font-weight="700" fill="#0B3E7A">Ветер</text>
       <rect x="410" y="172" width="100" height="42" rx="12" fill="#E9F4FF"/>
-      <text x="460" y="201" text-anchor="middle" font-size="20" font-weight="700" fill="#0B3E7A">мыла</text>
+      <text x="460" y="201" text-anchor="middle" font-size="20" font-weight="700" fill="#0B3E7A">гонит</text>
       <rect x="520" y="172" width="100" height="42" rx="12" fill="#E9F4FF"/>
-      <text x="570" y="201" text-anchor="middle" font-size="20" font-weight="700" fill="#0B3E7A">раму</text>
+      <text x="570" y="201" text-anchor="middle" font-size="20" font-weight="700" fill="#0B3E7A">листья</text>
       <text x="350" y="240" text-anchor="middle" font-size="18" fill="#6E7E92">0</text>
       <text x="460" y="240" text-anchor="middle" font-size="18" fill="#6E7E92">1</text>
       <text x="570" y="240" text-anchor="middle" font-size="18" fill="#6E7E92">2</text>
       <rect x="52" y="256" width="596" height="54" rx="16" fill="#FFFFFF" stroke="#DEEAF7" stroke-width="2"/>
       <text x="76" y="291" font-size="22" fill="#38475A">3. words[::-1]:</text>
       <rect x="300" y="262" width="100" height="42" rx="12" fill="#E7F8EE" stroke="#1FA971" stroke-width="2"/>
-      <text x="350" y="291" text-anchor="middle" font-size="20" font-weight="700" fill="#0B6B45">раму</text>
+      <text x="350" y="291" text-anchor="middle" font-size="20" font-weight="700" fill="#0B6B45">листья</text>
       <rect x="410" y="262" width="100" height="42" rx="12" fill="#E7F8EE" stroke="#1FA971" stroke-width="2"/>
-      <text x="460" y="291" text-anchor="middle" font-size="20" font-weight="700" fill="#0B6B45">мыла</text>
+      <text x="460" y="291" text-anchor="middle" font-size="20" font-weight="700" fill="#0B6B45">гонит</text>
       <rect x="520" y="262" width="100" height="42" rx="12" fill="#E7F8EE" stroke="#1FA971" stroke-width="2"/>
-      <text x="570" y="291" text-anchor="middle" font-size="20" font-weight="700" fill="#0B6B45">Мама</text>
+      <text x="570" y="291" text-anchor="middle" font-size="20" font-weight="700" fill="#0B6B45">Ветер</text>
       <rect x="52" y="346" width="596" height="60" rx="18" fill="#E7F8EE" stroke="#1FA971" stroke-width="2"/>
-      <text x="76" y="384" font-size="22" font-weight="700" fill="#0B6B45">4. ' '.join(words):  раму мыла Мама</text>
+      <text x="76" y="384" font-size="22" font-weight="700" fill="#0B6B45">4. ' '.join(words):  листья гонит Ветер</text>
       <rect x="52" y="420" width="596" height="72" rx="20" fill="#FFFFFF" stroke="#DEEAF7" stroke-width="2"/>
       <text x="76" y="452" font-size="19" fill="#38475A">split() режет текст по пробелам и делает список слов.</text>
       <text x="76" y="480" font-size="19" fill="#38475A">[::-1] разворачивает список, join(' ') склеивает в строку.</text>
@@ -981,7 +981,7 @@ svg text{font-family:'Inter',Arial,sans-serif}
     <div class="run r" data-run="d1" style="--d:140">
       <div class="run-top">
         <button class="run-btn" data-role="run" type="button">&#9654; Запустить</button>
-        <div class="chips" data-role="variants"><button class="chip on" type="button" data-val="a">Слова: Мама мыла раму</button><button class="chip" type="button" data-val="b">Слова: кот сидел на окне</button><button class="chip" type="button" data-val="c">Слова: привет</button></div>
+        <div class="chips" data-role="variants"><button class="chip on" type="button" data-val="a">Слова: Ветер гонит листья</button><button class="chip" type="button" data-val="b">Слова: кот сидел на окне</button><button class="chip" type="button" data-val="c">Слова: привет</button></div>
       </div>
       <div class="run-grid">
         <pre class="run-code"><span class="ln" data-no="1">text = input('Введите текст: ')</span><span class="ln" data-no="2">words = text.split()</span><span class="ln" data-no="3">print('Слова:', ', '.join(words))</span></pre>
@@ -1002,7 +1002,7 @@ svg text{font-family:'Inter',Arial,sans-serif}
     <div class="run r" data-run="d2" style="--d:140">
       <div class="run-top">
         <button class="run-btn" data-role="run" type="button">&#9654; Запустить</button>
-        <div class="chips" data-role="variants"><button class="chip on" type="button" data-val="a">Разворот: Мама мыла раму</button><button class="chip" type="button" data-val="b">Разворот: кот сидел на окне</button></div>
+        <div class="chips" data-role="variants"><button class="chip on" type="button" data-val="a">Разворот: Ветер гонит листья</button><button class="chip" type="button" data-val="b">Разворот: кот сидел на окне</button></div>
       </div>
       <div class="run-grid">
         <pre class="run-code"><span class="ln" data-no="1">text = input('Введите текст: ')</span><span class="ln" data-no="2">words = text.split()</span><span class="ln" data-no="3">print('Наоборот:', ', '.join(words[::-1]))</span></pre>
@@ -1023,7 +1023,7 @@ svg text{font-family:'Inter',Arial,sans-serif}
     <div class="run r" data-run="d3" style="--d:120">
       <div class="run-top">
         <button class="run-btn" data-role="run" type="button">&#9654; Запустить</button>
-        <div class="chips" data-role="variants"><button class="chip on" type="button" data-val="a">Текст: Мама мыла раму</button><button class="chip" type="button" data-val="b">Текст: кот сидел на окне</button><button class="chip" type="button" data-val="c">Текст: привет</button></div>
+        <div class="chips" data-role="variants"><button class="chip on" type="button" data-val="a">Текст: Ветер гонит листья</button><button class="chip" type="button" data-val="b">Текст: кот сидел на окне</button><button class="chip" type="button" data-val="c">Текст: привет</button></div>
       </div>
       <div class="run-grid">
         <pre class="run-code"><span class="ln" data-no="1">text = input('Введите текст: ')</span><span class="ln" data-no="2">words = text.split()</span><span class="ln" data-no="3">print(' '.join(words[::-1]))</span></pre>
@@ -1364,10 +1364,10 @@ svg text{font-family:'Inter',Arial,sans-serif}
       ]}
     ],
     'd1': [
-      { val:'a', label:'Слова: Мама мыла раму', steps:[
-        { ln:1, out:{ t:'text = Мама мыла раму' } },
-        { ln:2, out:{ t:'words = text.split()  →  [\'Мама\', \'мыла\', \'раму\']' } },
-        { ln:3, out:{ t:'Слова: Мама, мыла, раму', kind:'p' } }
+      { val:'a', label:'Слова: Ветер гонит листья', steps:[
+        { ln:1, out:{ t:'text = Ветер гонит листья' } },
+        { ln:2, out:{ t:'words = text.split()  →  [\'Ветер\', \'гонит\', \'листья\']' } },
+        { ln:3, out:{ t:'Слова: Ветер, гонит, листья', kind:'p' } }
       ]},
       { val:'b', label:'Слова: кот сидел на окне', steps:[
         { ln:1, out:{ t:'text = кот сидел на окне' } },
@@ -1381,10 +1381,10 @@ svg text{font-family:'Inter',Arial,sans-serif}
       ]},
     ],
     'd2': [
-      { val:'a', label:'Разворот: Мама мыла раму', steps:[
-        { ln:1, out:{ t:'text = Мама мыла раму' } },
-        { ln:2, out:{ t:'words = text.split()  →  [\'Мама\', \'мыла\', \'раму\']' } },
-        { ln:3, out:{ t:'Наоборот: раму, мыла, Мама', kind:'p' } }
+      { val:'a', label:'Разворот: Ветер гонит листья', steps:[
+        { ln:1, out:{ t:'text = Ветер гонит листья' } },
+        { ln:2, out:{ t:'words = text.split()  →  [\'Ветер\', \'гонит\', \'листья\']' } },
+        { ln:3, out:{ t:'Наоборот: листья, гонит, Ветер', kind:'p' } }
       ]},
       { val:'b', label:'Разворот: кот сидел на окне', steps:[
         { ln:1, out:{ t:'text = кот сидел на окне' } },
@@ -1393,10 +1393,10 @@ svg text{font-family:'Inter',Arial,sans-serif}
       ]},
     ],
     'd3': [
-      { val:'a', label:'Текст: Мама мыла раму', steps:[
-        { ln:1, out:{ t:'text = Мама мыла раму' } },
-        { ln:2, out:{ t:'words = text.split()  →  [\'Мама\', \'мыла\', \'раму\']' } },
-        { ln:3, out:{ t:'раму мыла Мама', kind:'p' } }
+      { val:'a', label:'Текст: Ветер гонит листья', steps:[
+        { ln:1, out:{ t:'text = Ветер гонит листья' } },
+        { ln:2, out:{ t:'words = text.split()  →  [\'Ветер\', \'гонит\', \'листья\']' } },
+        { ln:3, out:{ t:'листья гонит Ветер', kind:'p' } }
       ]},
       { val:'b', label:'Текст: кот сидел на окне', steps:[
         { ln:1, out:{ t:'text = кот сидел на окне' } },
